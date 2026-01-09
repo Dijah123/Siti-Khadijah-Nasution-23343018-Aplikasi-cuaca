@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bantuan / FAQ</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>{{judul}}</h1>
+    <nav>
+      <a href="/">Home</a> |
+      <a href="/tentang">Tentang</a> |
+      <a href="/bantuan">Bantuan</a> |
+      <a href="/berita">Berita</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>FAQ (Frequently Asked Questions)</h2>
+
+    <div class="faq-item">
+      <h3>1. Halaman ini digunakan untuk apa?</h3>
+      <p>Halaman ini digunakan untuk memberikan panduan dan menjawab pertanyaan umum mengenai penggunaan aplikasi cek cuaca. Pengguna dapat memahami cara kerja aplikasi dan memanfaatkan fitur dengan tepat.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>2. Apa itu API?</h3>
+      <p>API (Application Programming Interface) adalah sekumpulan perintah, fungsi, dan protokol yang memungkinkan satu aplikasi berkomunikasi dengan aplikasi lain. Contohnya, aplikasi cuaca meminta data dari server BMKG melalui API.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>3. API apa yang digunakan dalam aplikasi ini?</h3>
+      <p>Aplikasi ini menggunakan API cuaca dari layanan pihak ketiga (misal Weatherstack atau OpenWeatherMap) untuk mengambil data cuaca secara real-time, termasuk suhu, kelembaban, cuaca, dan kecepatan angin.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>4. Salah satu pola arsitektur API adalah RESTful. Jelaskan …</h3>
+      <p>RESTful adalah pola arsitektur API yang menggunakan protokol HTTP untuk berkomunikasi antara client dan server. RESTful menggunakan metode seperti GET, POST, PUT, DELETE untuk mengambil atau mengubah data. Pola ini populer karena sederhana dan mudah diintegrasikan ke berbagai platform.</p>
+    </div>
+
+    <div class="faq-gambar">
+      <h3>Gambar Pendukung</h3>
+      <img src="/img/restfull.png" alt="Contoh Arsitektur API" />
+      <p>Gambar di atas menunjukkan contoh arsitektur RESTful API yang digunakan untuk pertukaran data antara client dan server.</p>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 {{nama}} | Aplikasi Cek Cuaca
+  </footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{judul}}</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>{{judul}}</h1>
+    <nav>
+      <a href="/">Home</a> |
+      <a href="/tentang">Tentang</a> |
+      <a href="/bantuan">Bantuan</a> |
+      <a href="/berita">Berita</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Berita Cuaca Hari Ini</h2>
+
+    <div class="berita-list">
+      <div class="berita-item" id="jakarta">
+        <h3>Jakarta</h3>
+        <p>Lokasi: Jakarta, Indonesia</p>
+        <p>Cuaca: <span class="cuaca">...</span></p>
+        <p>Suhu: <span class="suhu">...</span> °C</p>
+        <p>Kelembaban: <span class="kelembaban">...</span>%</p>
+        <p>Kecepatan Angin: <span class="angin">...</span> km/h</p>
+      </div>
+
+      <div class="berita-item" id="bandung">
+        <h3>Bandung</h3>
+        <p>Lokasi: Bandung, Indonesia</p>
+        <p>Cuaca: <span class="cuaca">...</span></p>
+        <p>Suhu: <span class="suhu">...</span> °C</p>
+        <p>Kelembaban: <span class="kelembaban">...</span>%</p>
+        <p>Kecepatan Angin: <span class="angin">...</span> km/h</p>
+      </div>
+
+      <div class="berita-item" id="surabaya">
+        <h3>Surabaya</h3>
+        <p>Lokasi: Surabaya, Indonesia</p>
+        <p>Cuaca: <span class="cuaca">...</span></p>
+        <p>Suhu: <span class="suhu">...</span> °C</p>
+        <p>Kelembaban: <span class="kelembaban">...</span>%</p>
+        <p>Kecepatan Angin: <span class="angin">...</span> km/h</p>
+      </div>
+
+      <div class="berita-item" id="medan">
+        <h3>Medan</h3>
+        <p>Lokasi: Medan, Indonesia</p>
+        <p>Cuaca: <span class="cuaca">...</span></p>
+        <p>Suhu: <span class="suhu">...</span> °C</p>
+        <p>Kelembaban: <span class="kelembaban">...</span>%</p>
+        <p>Kecepatan Angin: <span class="angin">...</span> km/h</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 {{nama}} | Aplikasi Cek Cuaca
+  </footer>
+
+  <script>
+const lokasiList = ["Jakarta", "Bandung", "Surabaya", "Medan"];
+
+lokasiList.forEach(lokasi => {
+  fetch(`/infocuaca?address=${encodeURIComponent(lokasi)}`)
+    .then(res => res.json())
+    .then(data => {
+      const container = document.getElementById(lokasi.toLowerCase());
+      if (data.error) {
+        container.querySelector(".cuaca").textContent = "Data tidak tersedia";
+        container.querySelector(".suhu").textContent = "-";
+        container.querySelector(".kelembaban").textContent = "-";
+        container.querySelector(".angin").textContent = "-";
+      } else {
+        container.querySelector(".cuaca").textContent = data.prediksiCuaca.deskripsi;
+        container.querySelector(".suhu").textContent = data.prediksiCuaca.suhu;
+        container.querySelector(".kelembaban").textContent = data.prediksiCuaca.kelembaban;
+        container.querySelector(".angin").textContent = data.prediksiCuaca.angin;
+        container.classList.add("updated"); // highlight kotanya
+      }
+    })
+    .catch(err => console.error(`Error fetching data ${lokasi}:`, err));
+});
+</script>
+
+</body>
+</html>
